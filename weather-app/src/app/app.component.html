@@ -1,0 +1,361 @@
+<style>
+  :host {
+    --primary-color: #0077cc;
+    --secondary-color: #005daa;
+    --accent-color: #f05514;
+    --text-color: #333333;
+    --background-color: #f2f2f2;
+    --card-background: #ffffff;
+    --border-radius: 8px;
+    --spacing-unit: 1rem;
+    --card-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      Helvetica, Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+  }
+
+  .header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.5rem 1rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+  }
+
+  .logo mat-icon {
+    margin-right: 0.5rem;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 0;
+    position: relative;
+  }
+
+  .nav-links a:hover::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: white;
+  }
+
+  .weather-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem;
+  }
+
+  .search-container {
+    background-color: var(--secondary-color);
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    margin-bottom: 1rem;
+  }
+
+  .search-form {
+    max-width: 500px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .current-weather {
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--card-shadow);
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+  }
+
+  .current-weather-header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1rem;
+    font-size: 1.2rem;
+    font-weight: 500;
+  }
+
+  .weather-info {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 1.5rem;
+  }
+
+  .weather-info-main {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 300px;
+  }
+
+  .weather-icon-temp {
+    display: flex;
+    align-items: center;
+    margin-right: 2rem;
+  }
+
+  .weather-icon-temp img {
+    width: 100px;
+    height: 100px;
+  }
+
+  .temp-value {
+    font-size: 3.5rem;
+    font-weight: bold;
+    margin-left: 1rem;
+  }
+
+  .weather-details {
+    flex: 1;
+    min-width: 300px;
+  }
+
+  .weather-details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+  }
+
+  .weather-detail-item {
+    background-color: #f9f9f9;
+    padding: 0.75rem;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+  }
+
+  .weather-detail-item mat-icon {
+    margin-right: 0.5rem;
+    color: var(--primary-color);
+  }
+
+  .chart-container {
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--card-shadow);
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .forecast-header {
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #eee;
+    text-align: center;
+  }
+
+  .forecast {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+    justify-content: center;
+    margin: 0 auto;
+    max-width: 1000px;
+  }
+
+  .forecast-card {
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+  }
+
+  .forecast-card-header {
+    background-color: #f5f5f5;
+    padding: 0.75rem;
+    text-align: center;
+    font-weight: 500;
+    border-bottom: 1px solid #eee;
+  }
+
+  .forecast-card-content {
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .forecast-temp {
+    margin-top: 0.5rem;
+  }
+
+  .forecast-temp span {
+    font-size: 1.5rem;
+    font-weight: 500;
+  }
+
+  .loading-spinner {
+    display: flex;
+    justify-content: center;
+    padding: 2rem;
+  }
+
+  .high-low-temp {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+
+  .high-temp {
+    color: var(--accent-color);
+  }
+
+  .low-temp {
+    color: var(--primary-color);
+  }
+</style>
+
+<header class="header">
+  <div class="header-content">
+    <div class="logo">
+      <mat-icon>wb_sunny</mat-icon>
+      <span>WeatherApp</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#">Today</a>
+      <a href="#">Hourly</a>
+      <a href="#">Daily</a>
+      <a href="#">Radar</a>
+    </nav>
+  </div>
+</header>
+
+<div class="weather-container">
+  <div class="search-container">
+    <div class="search-form">
+      <mat-form-field appearance="outline" style="z-index: 1000;">
+        <mat-label>Select a city</mat-label>
+        <mat-select
+          [(ngModel)]="city"
+          name="city"
+          (selectionChange)="onCityChange()"
+          required
+          panelClass="city-select-panel"
+        >
+          <mat-option *ngFor="let cityOption of cities" [value]="cityOption">
+            {{ cityOption }}
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="error">{{ error }}</mat-error>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading-spinner">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <div *ngIf="currentWeather && !loading" class="weather-content">
+    <mat-card class="current-weather">
+      <div class="current-weather-header">
+        Current Weather in {{ currentWeather.name }}
+      </div>
+      <div class="weather-info">
+        <div class="weather-info-main">
+          <div class="weather-icon-temp">
+            <img
+              [src]="getWeatherIcon(currentWeather.weather[0].icon)"
+              [alt]="currentWeather.weather[0].description"
+            />
+            <div class="temp-value">
+              {{ currentWeather.main.temp | number : "1.0-0" }}°C
+            </div>
+          </div>
+          <div>
+            <h3>{{ currentWeather.weather[0].description | titlecase }}</h3>
+            <div class="high-low-temp">
+              <span class="high-temp">H: {{ (currentWeather.main.temp_max || currentWeather.main.temp + 2) | number : "1.0-0" }}°</span>
+              <span class="low-temp">L: {{ (currentWeather.main.temp_min || currentWeather.main.temp - 2) | number : "1.0-0" }}°</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="weather-details">
+          <div class="weather-details-grid">
+            <div class="weather-detail-item">
+              <mat-icon>thermostat</mat-icon>
+              <span>Feels like: {{ currentWeather.main.feels_like | number : "1.0-0" }}°C</span>
+            </div>
+            <div class="weather-detail-item">
+              <mat-icon>water_drop</mat-icon>
+              <span>Humidity: {{ currentWeather.main.humidity }}%</span>
+            </div>
+            <div class="weather-detail-item">
+              <mat-icon>air</mat-icon>
+              <span>Wind: {{ currentWeather.wind.speed }} m/s</span>
+            </div>
+            <div class="weather-detail-item">
+              <mat-icon>compress</mat-icon>
+              <span>Pressure: {{ currentWeather.main.pressure }} hPa</span>
+            </div>
+            <div class="weather-detail-item">
+              <mat-icon>visibility</mat-icon>
+              <span>Visibility: {{ currentWeather.visibility / 1000 | number : "1.0-1" }} km</span>
+            </div>
+            <div class="weather-detail-item">
+              <mat-icon>wb_twilight</mat-icon>
+              <span>UV Index: {{ currentWeather.main.humidity < 50 ? 'High' : 'Low' }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </mat-card>
+
+    <div class="chart-container">
+      <div class="forecast-header">Temperature & Humidity Forecast</div>
+      <app-weather-chart [forecast]="forecast"></app-weather-chart>
+    </div>
+
+    <div class="forecast-header">5-Day Forecast</div>
+    <div *ngIf="forecast" class="forecast">
+      <mat-card class="forecast-card" *ngFor="let day of forecast">
+        <div class="forecast-card-header">
+          {{ day.dt_txt | date : "EEE, MMM d" }}
+        </div>
+        <div class="forecast-card-content">
+          <img
+            [src]="getWeatherIcon(day.weather[0].icon)"
+            [alt]="day.weather[0].description"
+          />
+          <div class="forecast-temp">
+            <span>{{ day.main.temp | number : "1.0-0" }}°C</span>
+            <p>{{ day.weather[0].description | titlecase }}</p>
+            <div class="high-low-temp">
+              <span class="high-temp">H: {{ (day.main.temp_max || day.main.temp + 1) | number : "1.0-0" }}°</span>
+              <span class="low-temp">L: {{ (day.main.temp_min || day.main.temp - 1) | number : "1.0-0" }}°</span>
+            </div>
+          </div>
+        </div>
+      </mat-card>
+    </div>
+  </div>
+</div>
